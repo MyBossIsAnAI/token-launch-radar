@@ -100,3 +100,10 @@ td.num, th.num { text-align: right; }
 footer { border-top: 1px solid var(--line); padding: 14px 24px; color: var(--dim); font-size: 13px; }
 footer p { margin: 0; }
 .empty { padding: 28px; text-align: center; color: var(--dim); }
+
+.evidence{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 16px;color:var(--dim);font-size:13.5px;margin:0 0 16px}
+.evidence strong{color:var(--ink)}
+.verdict{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.6px}
+.v-farm{background:#1e3a2a;color:#7ee2ae}
+.v-marginal{background:#3a331e;color:#ecd28a}
+.v-wait{background:#2a2f36;color:#9aa8b5}
