@@ -50,10 +50,10 @@ function assertBoardGate(radar: ReturnType<typeof buildRadar>): void {
     if (!(row.token_odds > 0 && row.token_odds <= 1)) {
       throw new Error(`board gate: row ${row.slug} has token odds ${row.token_odds}`);
     }
-    if (row.farm_plan.length < 3 || row.farm_plan.length > 12) {
-      throw new Error(`board gate: row ${row.slug} has ${row.farm_plan.length} farm steps`);
+    if (row.farm_steps.length < 3 || row.farm_steps.length > 12) {
+      throw new Error(`board gate: row ${row.slug} has ${row.farm_steps.length} farm steps`);
     }
-    for (const step of row.farm_plan) {
+    for (const step of row.farm_steps) {
       if (step.length < 20 || step.length > 600) {
         throw new Error(`board gate: row ${row.slug} has a farm step of ${step.length} chars`);
       }

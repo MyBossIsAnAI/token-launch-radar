@@ -129,7 +129,7 @@
         ' · T-bill carry ' + money(r.farm_carry_usd) + ' · ' + r.farm_hours + ' hours</div>' +
         '<p>All-in cost ' + money(r.farm_cost_usd) + ' before any reward. Verdict ' + r.verdict + '.</p></div>' +
       '<h3>Costed farm plan</h3><ol class="plan">' +
-        r.farm_plan.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
+        r.farm_steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
       '</ol></div>';
   }
 

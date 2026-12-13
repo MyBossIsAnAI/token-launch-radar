@@ -33,7 +33,7 @@ export interface BoardRow {
   farm_capital_usd: number; farm_weeks: number; farm_txs: number;
   farm_gas_usd: number; farm_carry_usd: number; farm_hours: number;
   farm_cost_usd: number; verdict: 'FARM' | 'MARGINAL' | 'WAIT';
-  farm_plan: string[];
+  farm_steps: string[];
 }
 export interface Comparable {
   slug: string; name: string; category: string;
@@ -265,7 +265,7 @@ export function buildRadar(snapshot:Snapshot):RadarResult{
       farm_capital_usd:capital,farm_weeks:weeks,farm_txs:txs,
       farm_gas_usd:Math.round(gas),farm_carry_usd:Math.round(carry),
       farm_hours:Math.round(hours*10)/10,farm_cost_usd:Math.round(cost),
-      verdict,farm_plan:plan,
+      verdict,farm_steps:plan,
     };
   }).sort((x,y)=>y.implied_value_usd-x.implied_value_usd);
   const rows:BoardRow[]=scored.map((r,i)=>({...r,rank:i+1}));
