@@ -65,7 +65,8 @@ function assertBoardGate(radar: ReturnType<typeof buildRadar>): void {
 
 function main(): void {
   const argv = process.argv.slice(2);
-  const inputDir = resolve(flagValue(argv, '--input', undefined) ?? '');
+  const inputArg = flagValue(argv, '--input', process.env.MAKEFUN_INPUT_DIR);
+  const inputDir = inputArg ? resolve(inputArg) : '';
   const outputDir = resolve(
     flagValue(argv, '--output', process.env.MAKEFUN_OUTPUT_DIR) ?? join(HERE, 'out'),
   );
