@@ -45,6 +45,11 @@ function assertBoardGate(radar: ReturnType<typeof buildRadar>): void {
     if (!Number.isSafeInteger(row.implied_value_usd) || row.implied_value_usd <= 0) {
       throw new Error(`board gate: row ${row.slug} has a bad implied value`);
     }
+    // Token odds are a probability: anything outside (0, 1] means the
+    // logistic model produced a value the board must not publish.
+    if (!(row.token_odds > 0 && row.token_odds <= 1)) {
+      throw new Error(`board gate: row ${row.slug} has token odds ${row.token_odds}`);
+    }
     if (row.farm_plan.length < 3 || row.farm_plan.length > 12) {
       throw new Error(`board gate: row ${row.slug} has ${row.farm_plan.length} farm steps`);
     }
